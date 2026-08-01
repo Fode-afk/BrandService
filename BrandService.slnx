@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BrandService.Api/BrandService.Api.csproj" />
+  <Project Path="BrandService.Application/BrandService.Application.csproj" Id="76b306e9-3469-48bc-9688-fbe887ef9189" />
+  <Project Path="BrandService.Domain/BrandService.Domain.csproj" Id="6bbe1d26-fb93-4e99-8287-316678e1b36a" />
+  <Project Path="BrandService.Infrastructure/BrandService.Infrastructure.csproj" Id="a819e12e-c424-4626-bd01-b0e030dfac57" />
+</Solution>

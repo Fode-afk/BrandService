@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+package brand.v1;
+
+option csharp_namespace = "BrandService.Api.Grpc.V1.Protos";
+
+service BrandService {
+    rpc SubmitBrandForModeration(SubmitBrandForModerationRequest) returns (google.protobuf.Empty);
+	rpc CreateApprovedBrand(CreateApprovedBrandRequest) returns (google.protobuf.Empty);
+
+    rpc ApproveBrand(ApproveBrandRequest) returns (google.protobuf.Empty);
+    rpc RejectBrand(RejectBrandRequest) returns (google.protobuf.Empty);
+
+    rpc UpdateBrandInfo(UpdateBrandInfoRequest) returns (google.protobuf.Empty);
+
+    rpc ActivateBrand(ActivateBrandRequest) returns (google.protobuf.Empty);
+    rpc DeactivateBrand(DeactivateBrandRequest) returns (google.protobuf.Empty);
+
+    rpc DeleteBrand(DeleteBrandRequest) returns (google.protobuf.Empty);
+}
+
+message SubmitBrandForModerationRequest {
+    string submitted_by_vendor_id = 1;
+    string name = 2;
+    string slug = 3;
+    optional string logo = 4;
+    optional string country = 5;
+    optional string trademark_number = 6;
+}
+
+message CreateApprovedBrandRequest {
+    string approved_by_moderator_id = 1;
+    string name = 2;
+    string slug = 3;
+    optional string logo = 4;
+    optional string country = 5;
+    optional string trademark_number = 6;
+}
+
+message ApproveBrandRequest {
+    string brand_id = 1;
+    string moderator_id = 2;
+}
+
+message RejectBrandRequest {
+    string brand_id = 1;
+    string rejection_reason = 2;
+}
+
+message UpdateBrandInfoRequest {
+    string brand_id = 1;
+    optional string vendor_id = 2;
+    optional string moderator_id = 3;
+    string name = 4;
+    string slug = 5;
+    optional string logo = 6;
+    optional string country = 7;
+    optional string trademark_number = 8;
+}
+
+message ActivateBrandRequest {
+    string brand_id = 1;
+}
+
+message DeactivateBrandRequest {
+    string brand_id = 1;
+}
+
+message DeleteBrandRequest {
+    string brand_id = 1;
+}
